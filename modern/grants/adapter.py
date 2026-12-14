@@ -23,6 +23,7 @@ def partner_rows(fetch: Callable[[int], dict], program_id: int) -> list[dict[str
             if (
                 not isinstance(key, str)
                 or not key.strip()
+                or key != key.strip()
                 or type(value) not in (str, int, float, Decimal, type(None))
             ):
                 raise ValueError("Invalid field")
