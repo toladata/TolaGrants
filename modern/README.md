@@ -25,7 +25,7 @@ Reports use observations and expenses within the selected period; remaining budg
 
 ## Import legacy grants
 
-See `../devdocs/modernization/import-mapping.md`. The implemented bridge accepts a mapped CSV of grants and donors, validates all rows, and defaults to dry run:
+See the [sample file](examples/grants.csv). The implemented bridge accepts a mapped CSV of grants and donors, validates all rows, and defaults to dry run:
 
 ```sh
 python manage.py import_grants examples/grants.csv --organization 1
@@ -52,7 +52,7 @@ Use a fresh database and back it up regularly. Set `DJANGO_DEBUG=0`, a new rando
 
 Runtime packages are pinned in `requirements.lock`. Run `python manage.py migrate`, `python manage.py collectstatic --noinput`, then `gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 2`. SQLite is suitable for a small single-instance deployment. For concurrent teams install `.[postgres]` and set POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_HOST and POSTGRES_PORT. PostgreSQL integration is not yet exercised by the local SQLite test suite.
 
-Docker build context is **modern/**, so legacy dependencies are excluded: `docker build -t tola-grants modern`. Mount a writable `/data` volume for SQLite and pass the production environment. Run migrations and collectstatic before starting the service. Production TLS, backups, mail delivery, password-reset email configuration and public hosting are deployment responsibilities; this task did not deploy a public instance.
+Build from the repository root using `docker build -t tola-grants modern`. Mount a writable `/data` volume for SQLite and pass the production environment. Run migrations and collectstatic before starting the service. Production TLS, backups, mail delivery, password-reset email configuration and public hosting are deployment responsibilities; this guide covers local setup.
 
 HTMX 2.0.11 is vendored under its BSD 2-Clause license. The core application has only Django, WhiteNoise and Gunicorn as direct runtime dependencies.
 
@@ -72,8 +72,7 @@ from one activity, use different references and record reach only once.
 Filter by location to see local results against the program-wide targets.
 Schedule reports for funding donors with a period and due date. Reports cover
 all program locations. Finalize to lock the figures, then print or save as PDF.
-Sending to donors is manual. The legacy source outside modern/ remains for
-migration reference and is excluded from this application.
+Sending to donors is manual. Previous application versions are available in Git history.
 
 ## Program API reporting
 
