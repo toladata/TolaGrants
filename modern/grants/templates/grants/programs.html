@@ -1,0 +1,21 @@
+{% extends 'grants/base.html' %}{% block content %}
+{% if p %}
+<a href="{% url 'programs' %}">← Programs</a>
+<h1>{{ p.title }}</h1><p>{{ p.description }}</p><p>{{ p.start_date }} – {{ p.end_date }} · Budget {{ p.currency }} {{ p.amount }}</p>
+<section class="panel"><h2>Funding</h2>
+{% for f in p.funding.all %}<p><a href="{% url 'grant_detail' f.grant_id %}">{{ f.grant.title }}</a> · {{ f.grant.donor }} · {{ p.currency }} {{ f.amount }}</p>{% empty %}<p>No grants linked yet.</p>{% endfor %}
+{% if can_edit %}<a class="button" href="{% url 'program_add' p.pk 'fund' %}">Link grant</a>{% endif %}</section>
+<h2>Reach and outcomes</h2>
+<form><label>Location <select name="location"><option value="">All locations</option>{% for l in locations %}<option {% if l == place %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></label><button class="button">Filter</button></form>
+{% include 'grants/program_summary.html' %}
+{% if can_edit %}<p><a class="button" href="{% url 'program_add' p.pk 'kpi' %}">Add KPI</a> <a class="button" href="{% url 'program_add' p.pk 'result' %}">Record results</a> <a class="button" href="{% url 'program_import' p.pk %}">Import CSV or API</a></p>{% endif %}
+<details class="panel"><summary>Latest 50 activities</summary>{% for r in rows %}<p>{{ r.date }} · {{ r.location }} · {{ r.beneficiaries }} reached {% if r.kpi %} · {{ r.kpi }} {{ r.value }}{% endif %} · {{ r.source }} / {{ r.reference }}</p>{% empty %}No results yet.{% endfor %}</details>
+{% else %}
+<h1>Programs</h1><p>Connect grants, track reach and prepare donor updates.</p>
+{% if can_edit %}<a class="button" href="{% url 'program_new' %}">New program</a>{% endif %}
+{% for obj in programs %}<article class="panel"><h2><a href="{% url 'program' obj.pk %}">{{ obj.title }}</a></h2>{{ obj.start_date }} – {{ obj.end_date }} · {{ obj.funding.count }} linked grants</article>{% empty %}<p>No programs yet.</p>{% endfor %}
+{% endif %}
+<section class="panel"><h2>Donor timeline</h2>
+{% if p and can_edit %}<a class="button" href="{% url 'program_add' p.pk 'schedule' %}">Schedule report</a>{% endif %}
+{% for i in timeline %}<p><strong>{{ i.due }}</strong> · <a href="{% url 'program_report' i.pk %}">{{ i.program }} / {{ i.donor }}</a> · {% if i.snapshot %}Finalized{% elif i.due < today %}Overdue{% else %}Upcoming{% endif %}</p>{% empty %}<p>No reports scheduled.</p>{% endfor %}</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'grants/base.html' %}{% block content %}
+<a class="no-print" href="{% url 'program' item.program_id %}">← Program</a><h1>{{ data.title }}</h1><h2>{{ data.donor }} · {% if item.snapshot %}Finalized{% else %}Draft{% endif %}</h2>
+<p>Program-wide results · {{ data.start }} – {{ data.end }} · Due {{ item.due }}</p>{{ data.narrative|linebreaks }}
+{% include 'grants/program_summary.html' %}
+{% if can_edit and not item.snapshot %}<form class="no-print" method="post" action="{% url 'program_finalize' item.pk %}">{% csrf_token %}<button class="button">Finalize and lock report</button></form>{% endif %}
+<p class="no-print">Print or save as PDF to share with the donor.</p>{% endblock %}

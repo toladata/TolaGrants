@@ -1,3 +1,16 @@
+# Tola Grants modernization
+
+The new lightweight Django + HTMX application lives in **[modern/](modern/README.md)**. Start there for grants, donors, KPIs and reporting. The older TolaActivity code below is retained for reference and explicit import mapping; it is not part of the new application runtime.
+
+- [Modern setup and usage](modern/README.md)
+- [Import contract](devdocs/modernization/import-mapping.md)
+- [Buildly MCP coding standards](devdocs/modernization/buildly-standards.md)
+- [Agent evaluation](devdocs/modernization/agent-evaluation.md)
+
+---
+
+## Legacy project documentation
+
 # Tola Activity [![Build Status](https://travis-ci.org/toladata/TolaActivity.svg?branch=master)](https://travis-ci.org/toladata/TolaActivity) [![Coverage Status](https://coveralls.io/repos/github/toladata/TolaActivity/badge.svg)](https://coveralls.io/github/toladata/TolaActivity)
 
 

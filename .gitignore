@@ -42,3 +42,17 @@ assets/
 src/
 
 docker-compose.yml
+
+# Modern grants development artifacts
+.bb/
+.venv/
+modern/*.sqlite3
+modern/staticfiles/
+modern/.env
+modern/.coverage
+modern/htmlcov/
+
+modern/*.egg-info/
+modern/.pytest_cache/
+modern/.ruff_cache/
+modern/coverage.xml

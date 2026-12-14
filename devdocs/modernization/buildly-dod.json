@@ -1,0 +1,48 @@
+{
+  "status": "ok",
+  "task": "Fresh Tola Grants Django + HTMX app; grants/donors/KPIs/expenses/report snapshots; scoped roles; CSV import bridge; supervised bcode evaluation and KPI implementation. Local validation only, no production deployment.",
+  "checklist": [
+    {
+      "criterion": "Code is written and reviewed",
+      "status": "review"
+    },
+    {
+      "criterion": "Unit tests added or updated",
+      "status": "pass"
+    },
+    {
+      "criterion": "Tests pass locally",
+      "status": "pass"
+    },
+    {
+      "criterion": "DevDocs updated (devdocs_write called)",
+      "status": "pass"
+    },
+    {
+      "criterion": "No debug/temp code left in",
+      "status": "review"
+    },
+    {
+      "criterion": "Buildly Labs issue status updated",
+      "status": "review"
+    },
+    {
+      "criterion": "Resolved item assigned to a release/build (buildly_assign_release)",
+      "status": "review"
+    },
+    {
+      "criterion": "PR created as draft for human review",
+      "status": "review"
+    },
+    {
+      "criterion": "No secrets or credentials committed",
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "needs_human_review": 5
+  },
+  "recommendation": "Ready to ship \u2014 get human review on PR"
+}
