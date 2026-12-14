@@ -1,0 +1,11 @@
+{% extends 'grants/base.html' %}{% block content %}
+<a href="{% url 'program' p.pk %}">← {{ p }}</a><h1>Import results into {{ p }}</h1>
+{% if feeds and not token %}<form method="post" class="panel form-panel">{% csrf_token %}
+<h2>Connected data</h2><label>API source<select name="feed">{% for name in feeds %}<option>{{ name }}</option>{% endfor %}</select></label>
+<p>Fetch this program’s activities, map columns and review before saving. No personal details.</p><button class="button">Fetch activities</button></form>{% endif %}
+<form class="panel form-panel" method="post" enctype="multipart/form-data">{% csrf_token %}
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if token %}<input type="hidden" name="token" value="{{ token }}">{% endif %}
+{% if preview %}{% for r in preview %}<p>{{ r.reference }} · {{ r.date }} · {{ r.location }} · {{ r.beneficiaries }} reached · {{ r.kpi|default:"" }} {{ r.value|default_if_none:"" }}</p>{% endfor %}<button class="button">Import {{ preview|length }} rows</button>
+{% elif fields %}<p>Map the partner columns. KPI and value are optional together. KPI names must match this program.</p>{% for field in fields %}<label>{{ field|capfirst }}<select name="{{ field }}"><option value="">Choose column</option>{% for h in headers %}<option {% if h == field %}selected{% endif %}>{{ h }}</option>{% endfor %}</select></label>{% endfor %}<button class="button">Preview rows</button>
+{% else %}<p>Upload up to 500 activities in UTF-8 CSV with dates (YYYY-MM-DD), locations, beneficiary counts and unique event IDs. Exclude personal details.</p><label>Source <input name="source" required maxlength="100"></label><label>CSV file <input type="file" name="file" accept=".csv" required></label><button class="button">Map columns</button>{% endif %}</form>{% endblock %}

@@ -1,44 +1,14 @@
-*.log
-*.pot
-*.pyc
-# Python bytecode:
-*.py[co]
-
-# Packaging files:
-*.egg*
-
-# Editor temp files:
-*.swp
-*~
-
-# Sphinx docs:
-build
-
-# SQLite3 database files:
-*.db
-
-# Logs:
-*.log
-
-#allvritualenv
-venv/
-venv-ta/
-
-docs/api/conf/config.json
-docs/api/conf/config.json/awstats.conf
-
-#Misc.
-.idea/
-.DS_Store
+.bb/
+.venv/
+.env*
+*.sqlite3*
+*.py[cod]
+__pycache__/
+*.egg-info/
 .coverage
-media/
-client_secrets.json
-*.crt
-*.key
-error.log
-*.secret
-*.secret.yml
-assets/
-src/
-
-docker-compose.yml
+coverage.xml
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+modern/staticfiles/
+.DS_Store

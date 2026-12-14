@@ -1,0 +1,2 @@
+reference,title,donor,amount,currency,start_date,end_date,status,description
+LEGACY-001,Community program,Example Foundation,12500.00,USD,2026-01-01,2026-12-31,active,Mapped from a reviewed legacy export
