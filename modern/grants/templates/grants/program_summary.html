@@ -1,0 +1,5 @@
+<section class="panel"><h3>{{ data.total }} beneficiary contacts</h3><p>Activity counts may include repeat visits.</p>{% for l in data.places %}<p>{{ l.location }} · {{ l.n }}</p>{% endfor %}</section>
+<section class="panel"><h3>Program KPIs</h3>{% for k in data.metrics %}<p><strong>{{ k.name }}</strong> · {{ k.actual }} {{ k.unit }} · Target {{ k.target }} · {{ k.progress }} progress</p>{% empty %}No KPIs defined.{% endfor %}</section>
+
+{% if data.sources %}<section class="panel"><h3>Contacts by source</h3>{% for source in data.sources %}<p>{{ source.source }} · {{ source.n }}</p>{% endfor %}</section>{% endif %}
+{% if item and data.funding %}<section class="panel"><h3>Program funding</h3><p>Figures cover the whole program. Results are counted once across grants.</p>{% for grant in data.funding %}<p>{{ grant.title }} · {{ grant.donor }} · {{ grant.currency }} {{ grant.amount }}</p>{% endfor %}</section>{% endif %}
